@@ -1,8 +1,8 @@
 {
-  "version": "0.1.36",
-  "versionName": "9.0.0-offline.36",
-  "versionCode": 9076,
-  "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.1.36/exvius-offline-v0.1.36.apk",
-  "size": 41295064,
-  "sha256": "280cd1bc9abae9ecbc3fcb0ba5d1138dbc08511763166e2b120e2be0f41a42a7"
+  "version": "0.1.92",
+  "versionName": "offline.92",
+  "versionCode": 9132,
+  "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.1.92/exvius-offline-v0.1.92.apk",
+  "size": 41585880,
+  "sha256": "8bc98f5dc83ff58b8fb3c18cfe472f45cae4aca6a3944b847d03805e3d8feb01"
 }
