@@ -1,6 +1,17 @@
 {
  "entries": [
   {
+   "id": "901093",
+   "tag": "v0.1.93",
+   "channel": "main",
+   "title": "Exvius Offline v0.1.93",
+   "date": "2026-11-29 18:10:12",
+   "short_date": "2026-11-29",
+   "year": "2026",
+   "switch_index": 1093,
+   "body_html": "<h2>Exvius Offline v0.1.93</h2>\n<h3>Fixed and updated</h3>\n<ul>\n<li>Fixed issues with some newly added characters.</li>\n<li>Fixed Auto Repeat stopping early and carrying rewards over from earlier battles.</li>\n</ul>"
+  },
+  {
    "id": "901092",
    "tag": "v0.1.92",
    "channel": "beta",
