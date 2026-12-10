@@ -6275,6 +6275,24 @@
           "price": 100,
           "limit": 2147483647,
           "reward": "20:360001600:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360000800:1",
+          "source": "https://altema.jp/ffbe/seimeiwoubauzetugi; approved_offline_adaptation (2026-11-28): standard NV Materials terms."
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360000900:1",
+          "source": "https://altema.jp/ffbe/ougonnokensi; approved_offline_adaptation (2026-11-28): standard NV Materials terms."
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360001200:1",
+          "source": "https://altema.jp/ffbe/meiougorugona; approved_offline_adaptation (2026-11-28): standard NV Materials terms."
         }
       ],
       "awakening_material_provenance": {

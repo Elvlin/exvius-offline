@@ -1,6 +1,17 @@
 {
  "entries": [
   {
+   "id": "901207",
+   "tag": "v0.2.7",
+   "channel": "main",
+   "title": "Exvius Offline v0.2.7",
+   "date": "2026-12-11 02:16:24",
+   "short_date": "2026-12-11",
+   "year": "2026",
+   "switch_index": 1207,
+   "body_html": "<h2>Exvius Offline v0.2.7</h2>\n<h3>Story and exploration</h3>\n<ul>\n<li><strong>Season 2 exploration</strong><br>Lasswell is now the walking character in Paladia towns and explorations. Normal character selection resumes when you leave Paladia.</li>\n<li><strong>Schnee</strong><br>Fixed the map loading error in The Hollow Dragon of Couleur.</li>\n<li><strong>A Time for Revenge</strong><br>Fixed map loading in the finale, including its Story Digest listing.</li>\n<li><strong>The Depths</strong><br>The No Rain or Lasswell objective now checks your deployed party and companion in both the story and Story Digest listings.</li>\n<li><strong>Story Events banners</strong><br>Restored the banners for The Lost Mirror Image and A Daydream of the Roaring Sea.</li>\n</ul>\n<h3>Events and Dark Visions</h3>\n<ul>\n<li><strong>Halloween event rewards</strong><br>Repeat clears now award Candy Corn in Castle of the Dead (39 on BGN, 208 on INT, 735 on ADV), Pumpkin Rider Strikes Again (130 on BGN, 480 on INT, 1,500 on ADV), and Pumpking Reaper Arrives (2,150 on PRO). Spend Candy Corn at the King Mog exchange.</li>\n<li><strong>Hein&#x27;s Castle</strong><br>Restored Wind Fang bonuses for Onion Knight, Desch, Aria, and Sara on all five difficulties. Bring all four eligible units for a combined 300% bonus.</li>\n<li><strong>Japanese Dark Visions</strong><br>Restored missing boss discovery data in 14 Japanese Dark Visions rounds, including Round 54.</li>\n</ul>\n<h3>Units and shops</h3>\n<ul>\n<li><strong>Fragment conversion</strong><br>Eligible forms of Slime, Blue Mage Fina, Untamed Wolf Edel, Immortal Knight Garland, Reno, and Blue Sky Belle Fran now appear in the fragment conversion menu. Converting these forms gives their existing fragment and pearl rewards.</li>\n<li><strong>Material Shop</strong><br>The NV Materials tab now sells Soul-Stealing Technique Blue Pearl, Golden Swordsman Blue Pearl, and The Last Moments of Dark King Gorgona Blue Pearl for 100 Lapis each.</li>\n</ul>"
+  },
+  {
    "id": "901206",
    "tag": "v0.2.6",
    "channel": "beta",
