@@ -592,10 +592,13 @@
         "699801"
       ],
       "name": "Twinkling Treant",
+      "fused_mission": "69980104",
+      "fused_provenance": "approved_offline_adaptation 2026-12-13 | Drive 19BPF3cYK7aPr8tcYS5DAbPLba5mLabYq | weights per 1000",
       "scoring_boss_ids": {
         "69980101": "869980102",
         "69980102": "869980112",
-        "69980103": "869980122"
+        "69980103": "869980122",
+        "69980104": "869980130"
       },
       "menu_background": "raid_twinkling_treant.png",
       "reward_banner_id": "900006998",
@@ -615,12 +618,14 @@
       },
       "required_clears": {
         "69980102": "69980101",
-        "69980103": "69980102"
+        "69980103": "69980102",
+        "69980104": "69980103"
       },
       "mission_points": {
         "69980101": 800,
         "69980102": 2400,
-        "69980103": 7000
+        "69980103": 7000,
+        "69980104": 10000
       },
       "level_bonus_percent": 8,
       "solo_pacing": {
@@ -906,6 +911,17 @@
             "id": 106990403,
             "count": 1
           }
+        ],
+        "69980104": [
+          {"weight": 400, "kind": 20, "id": 106990403, "count": 2},
+          {"weight": 230, "kind": 20, "id": 106990403, "count": 3},
+          {"weight": 150, "kind": 20, "id": 106990403, "count": 4},
+          {"weight": 90, "kind": 20, "id": 106990403, "count": 5},
+          {"weight": 50, "kind": 20, "id": 106990403, "count": 6},
+          {"weight": 30, "kind": 20, "id": 106990403, "count": 7},
+          {"weight": 25, "kind": 20, "id": 106990403, "count": 8},
+          {"weight": 15, "kind": 20, "id": 106990403, "count": 9},
+          {"weight": 10, "kind": 20, "id": 106990403, "count": 10}
         ],
         "69980103": [
           {

@@ -1174,6 +1174,19 @@
         ]
       }
     },
+    "bonus_rewards": [
+      {
+        "kind": 20,
+        "id": 1209001485,
+        "count": 1
+      },
+      {
+        "kind": 20,
+        "id": 1209001486,
+        "count": 1
+      }
+    ],
+    "provenance": "data/gacha_community/art/Gacha-Halloween21.png and data/mst_decoded/F_ITEM_MST.ndjson",
     "img_btn": "gacha_btns_gold_11"
   },
   "eligibility_source": {

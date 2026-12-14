@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 50,
-  "version": "2026.12.11.50",
-  "minAppVersionCode": 9141,
+  "revision": 53,
+  "version": "2026.12.13.53",
+  "minAppVersionCode": 9144,
   "packs": [
     {
       "id": "data-001",
@@ -297,17 +297,38 @@
       "unpackedSize": 120792871,
       "sha256": "53ec9b09e8a2a7eddddcd2174c2ff4cace87e97c73d54ddedf99234fe5fcb7a5",
       "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.7/exvius-content-r50.zip"
+    },
+    {
+      "id": "content-r51",
+      "size": 126257246,
+      "unpackedSize": 189794300,
+      "sha256": "a1f4342b3c2d72a457a00118fb97db95dc8470867c87574d6353a76e21dbd35c",
+      "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-content-r51.zip"
+    },
+    {
+      "id": "content-r52",
+      "size": 135049163,
+      "unpackedSize": 312351081,
+      "sha256": "c03d8565e59eb22f16869d3f997d838f04b0635553a187370c0e03b6a2af8288",
+      "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-content-r52.zip"
+    },
+    {
+      "id": "content-r53",
+      "size": 239647112,
+      "unpackedSize": 622313683,
+      "sha256": "ed548be6dce9937b85f724036f378577dbd175acd08d41698e89b56530354d0d",
+      "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-content-r53.zip"
     }
   ],
-  "downloadBytes": 24172515598,
-  "installedBytes": 16982467896,
-  "files": 15639,
+  "downloadBytes": 24786707387,
+  "installedBytes": 16990781238,
+  "files": 15641,
   "app": {
-    "version": "0.2.7",
-    "versionName": "offline.2.7",
-    "versionCode": 9141,
-    "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.7/exvius-offline-v0.2.7.apk",
-    "size": 41909464,
-    "sha256": "52f0946ea19c0b43bda45e6f3d727a26dae67529e75f943ec9b7d72883a8e342"
+    "version": "0.2.10",
+    "versionName": "offline.2.10",
+    "versionCode": 9144,
+    "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-offline-v0.2.10.apk",
+    "size": 41958616,
+    "sha256": "744d7d5416fec2b2a9a20f05899eb4a9a8b6f04bb1176a0b76acafae4b4a3c02"
   }
 }

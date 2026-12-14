@@ -7,7 +7,6 @@ import struct
 import sys
 import unittest
 
-from cpk import Cpk
 from decode_client_data import client_manifest, decode
 from native_master_index import paired_index
 from repair_quest_chains import ROOT, CONTENT, build, encode_events, sid
@@ -20,6 +19,12 @@ try:
     spec.loader.exec_module(native)
 finally:
     sys.argv = previous
+
+
+def member(path, name):
+    archive = native.cpk.load(str(path))
+    return next(archive.file_bytes(i) for i, entry in enumerate(archive.file_infos())
+                if entry.full_path == name)
 
 
 def parse_map(data, base):
@@ -167,11 +172,29 @@ class QuestChainRepairs(unittest.TestCase):
                 path, expected = paired_index(table, target, raw, info['key'])
                 self.assertEqual(path.read_bytes(), expected)
 
+    def test_water_shrine_ground_pickup(self):
+        sd = 'common_lang/sd/event'
+        example = member(ROOT / 'data/client/files' / sd / 'sub12/Ver29_112010611.cpk',
+                         '112010611_event.bin')
+        stock = next(e for e in parse_map(example, False)[1][55]['events'] if e['id'] == 200002)
+        raw = member(ROOT / 'data/overlay' / sd / 'sub32/Ver1_132010916.cpk', '132010916_event.bin')
+        self.assertEqual(struct.unpack_from('>3i', raw, 8), (0, -1, -1))
+        pickup, = parse_map(raw, False)[1][1]['events']
+        self.assertEqual((pickup['kind'], pickup['xy']), (0, [1276, 1392]))
+        # The v1014 header has a short event ID and the image omits the v1034 byte.
+        self.assertEqual(pickup['raw'][26:40], stock['raw'][28:42])
+        self.assertEqual(pickup['raw'][40:44], stock['raw'][43:47])
+        self.assertIsNone(active_page(pickup, {}))
+        flags = {sid('ring_accept'): 1}
+        self.assertIsNotNone(active_page(pickup, flags))
+        for done in ('ring_step1', 'ring_done'):
+            self.assertIsNone(active_page(pickup, {**flags, sid(done): 1}))
+
     def test_each_native_pack_roundtrips_without_any_encounter_plane(self):
         for pack in self.content['packs']:
             relative = 'common_lang/sd/' + pack['folder'] + '/Ver1_' + pack['stem'] + '.cpk'
-            cpk = Cpk((ROOT / 'data/overlay' / relative).read_bytes())
-            raw = cpk.read(pack['stem'] + '_event.bin')
+            path = ROOT / 'data/overlay' / relative
+            raw = member(path, pack['stem'] + '_event.bin')
             self.assertEqual(raw, encode_events(pack['maps'], pack.get('start_position', (0, 0, 0))))
             version, maps = parse_map(raw, False)
             self.assertEqual(version, 1014)
@@ -186,7 +209,7 @@ class QuestChainRepairs(unittest.TestCase):
             for text in pack['dialogue'].values():
                 self.assertNotIn('\u2014', text)
             for key, text in pack['dialogue'].items():
-                self.assertIn((str(key) + '^' + text + '^').encode(), cpk.read(pack['stem'] + '_event_text_sg.txt'))
+                self.assertIn((str(key) + '^' + text + '^').encode(), member(path, pack['stem'] + '_event_text_sg.txt'))
 
     def test_append_only_flags_and_original_floor_points_are_preserved(self):
         from repair_quest_chains import original
@@ -198,7 +221,7 @@ class QuestChainRepairs(unittest.TestCase):
             self.assertEqual(switch_position(row['8vAYn3IX']), (row['5opcUT9t'], int(row['QLfe23bu'])))
         maps = {}
         for town, filename in [('3101', '131020100.cpk'), ('12103', '550220300.cpk'), ('12104', '550220400.cpk')]:
-            raw = Cpk((ROOT / 'Japan content/Shared sources/jp_andapp' / filename).read_bytes()).read('map.bin')
+            raw = member(ROOT / 'Japan content/Shared sources/jp_andapp' / filename, 'map.bin')
             maps[town] = parse_map(raw, True)[1]
         for step in self.content['tables']['F_QUEST_SUB_MST']['rows']:
             if not step['71BDvsNw']:

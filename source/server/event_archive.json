@@ -53,6 +53,7 @@
     {
       "area": "6998",
       "name": "Twinkling Treant",
+      "fused_provenance": "approved_offline_adaptation 2026-12-13 | Drive 19BPF3cYK7aPr8tcYS5DAbPLba5mLabYq",
       "group": "special",
       "kind": "raid",
       "release": "2026-12-10",
@@ -63,7 +64,8 @@
       "missions": [
         "69980101",
         "69980102",
-        "69980103"
+        "69980103",
+        "69980104"
       ],
       "first_dungeon": "699801",
       "first_mission": "69980101",

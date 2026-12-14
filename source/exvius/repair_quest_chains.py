@@ -170,8 +170,10 @@ def build():
         91014065: '<name_npc=100002800><br>Have you found the ring Elle left behind?<keywait>',
         91014066: '<name_npc=100002800><br>This is Elle\'s ring. Thank you for bringing it to me.<keywait>'}
     pickup = conditions(ring_accept=1, ring_step1=0, ring_done=0)
-    shrine['maps'][1] = [event(31020, 0, [1276, 1392], [page(pickup,
-        completion(1014006, 101400601, 91014063, 91014064, before=[switch('ring_found')]))])]
+    ring_page = page(pickup, completion(1014006, 101400601, 91014063, 91014064,
+                                        before=[switch('ring_found')]))
+    ring_page['pickup_image'] = 10000
+    shrine['maps'][1] = [event(31020, 0, [1276, 1392], [ring_page])]
     shrine['dialogue'] = {91014063: 'Search the Water Shrine for the ring Elle left behind.<keywait>',
         91014064: 'You found Elle\'s ring. Take it to Arsha in Olderion.<keywait>'}
     manager_terms = [[10190400, 1]] + conditions(filter_done=0)
@@ -203,6 +205,7 @@ def build():
             'localized_text': {'F_TEXT_QUEST': {'MST_QUEST_NAME_1014006':
                 localized('F_TEXT_QUEST_SUB_NAME', 'MST_QUESTSUB_NAME_101400601')}},
             'provenance': {'objectives': 'Exact retained English F_TEXT_QUEST_SUB_NAME/STORY/DETAIL records.',
+                'pickup_image': 'data/client/files/common_lang/sd/event/sub12/Ver29_112010611.cpk, room 55 event 200002, Water of Life. Native ground pickup image and animation in version 1014 layout.',
                 'roles': 'Original F_NPC_MST and English F_TEXT_NPC_NAME.',
                 'scripts': 'Original GL op38/74/75, NPC plus interaction plus marker arrangement from 131010411 and 131010414.',
                 'rewards': '1000 gil per chain is authored, not recovered retail reward. Original quest 1003009 supplies the 30:0:1000:100:1 contract.',
@@ -217,6 +220,9 @@ def encode_page(value, kind):
     # Original131010411 NPC image parameters, with post1034 extra byte absent.
     image = (b'\1' + struct.pack('>i', value['npc']) + bytes.fromhex('0000000001041400020100')
              if value.get('npc') is not None else b'\0')
+    if 'pickup_image' in value:
+        # Same page as the interaction so completion hides both together.
+        image = struct.pack('>Bh', 1, value['pickup_image']) + bytes.fromhex('0000036601040a00020100')
     flags = bytes.fromhex('01000000' if kind == 1 else '01070000' if kind == 0 else '00000000')
     cond = bytes([len(value['conditions'])]) + b''.join(struct.pack('>iB', *c) for c in value['conditions'])
     script = b''.join(struct.pack('>Bh', c['op'], len(bytes.fromhex(c['payload_hex']))) + bytes.fromhex(c['payload_hex'])

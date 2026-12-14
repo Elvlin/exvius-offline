@@ -18,6 +18,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 final class RaidRanking {
+    private static final boolean FUSED_PILOT = true;
+    private static final String FUSED = "69980104";
     private static final String URL_STRING = "https://ffbeoffline.space/api/raid-ranking";
     private static final ScheduledExecutorService io = Executors.newSingleThreadScheduledExecutor();
     private static final LinkedHashMap<String, JSONObject> pending = new LinkedHashMap<>();
@@ -41,7 +43,11 @@ final class RaidRanking {
     }
 
     private static JSONObject request(Context ctx, String user, JSONObject match) throws Exception {
-        HttpURLConnection http = (HttpURLConnection)new URL(URL_STRING).openConnection();
+        boolean fused = match != null && FUSED.equals(match.optString("missionId"));
+        return request(ctx,user,match,fused?"?fused=submit":"");
+    }
+    private static JSONObject request(Context ctx,String user,JSONObject match,String path) throws Exception {
+        HttpURLConnection http = (HttpURLConnection)new URL(URL_STRING + path).openConnection();
         try {
             http.setConnectTimeout(3500);
             http.setReadTimeout(5000);
@@ -63,12 +69,118 @@ final class RaidRanking {
         } finally { http.disconnect(); }
     }
 
+    static boolean submitted(Context ctx,String id) {
+        return ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE).getBoolean("submitted/"+id,false);
+    }
+
+    static String pendingGift(Context ctx,String user) {
+        if(!FUSED_PILOT) return "";
+        return ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE).getString("gift/"+user,"");
+    }
+    private static String boardUser="";
+    private static String claimDay="", claimStatus="unavailable";
+    private static boolean claiming;
+
+    static synchronized String claimState() { return claiming ? "pending" : claimStatus; }
+
+    private static void saveGift(Context ctx,String user,JSONObject mail) throws Exception {
+        if (!ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE).edit()
+                .putString("gift/"+user,mail.toString()).commit())
+            throw new java.io.IOException("Could not save gift receipt");
+    }
+
+    // Independent stock raid lists. A best time survives a day with no submitted clear.
+    private static JSONObject pilotStandings(Context ctx,String user) throws Exception {
+        JSONObject data=request(ctx,user,null,"?fused=boards");
+        if (!data.optBoolean("pilot")) throw new java.io.IOException("Unexpected ranking edition");
+        String player=data.getString("player");
+        JSONArray daily=data.getJSONArray("daily"), season=data.getJSONArray("season");
+        JSONObject board=new JSONObject().put("player",player).put("participants",daily.length());
+        for (JSONArray list : new JSONArray[]{daily,season}) {
+            for(int i=0;i<list.length();++i) {
+                JSONObject row=list.getJSONObject(i);
+                String id=row.getString("player");
+                row.put("id",id);
+                if (list==daily && player.equals(id)) board.put("me",row);
+                if (!row.has("profile")) {
+                    for (int j=0;j<season.length();++j) {
+                        JSONObject best=season.getJSONObject(j);
+                        if (id.equals(best.getString("player"))) {
+                            row.put("leader",best.getJSONArray("party").getJSONObject(0));
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        // If a successful POST lost its reply, recover the same grant by ID.
+        JSONObject mail=data.optJSONObject("mail");
+        if (mail!=null) saveGift(ctx,user,mail);
+        synchronized(RaidRanking.class) {
+            if(user.equals(boardUser)) {
+                claimDay=data.optString("claimDay");
+                claimStatus=mail!=null?"claimed":data.optBoolean("claimAvailable") && !claimDay.isEmpty()?"available":"unavailable";
+            }
+        }
+        return board.put("rows",daily).put("season",season);
+    }
+    static synchronized boolean claim(Context ctx) {
+        if(!FUSED_PILOT || claiming || !"available".equals(claimStatus) || boardUser.isEmpty()) return false;
+        final String user=boardUser,day=claimDay;
+        claiming=true;
+        io.execute(() -> {
+            String state="unavailable";
+            try {
+                JSONObject r=request(ctx,user,new JSONObject().put("day",day),"?fused=claim");
+                if(day.equals(r.getString("day")) && r.has("mail")) {
+                    saveGift(ctx,user,r.getJSONObject("mail"));
+                    state="claimed";
+                }
+            } catch(Exception ex) {
+                Log.w("RaidRanking","Daily claim unavailable",ex);
+                state="retry";
+            }
+            synchronized(RaidRanking.class) {
+                if(user.equals(boardUser) && day.equals(claimDay)) claimStatus=state;
+                claiming=false;
+            }
+            refresh(ctx,user);
+        });
+        return true;
+    }
+    private static String activeMatch;
+    private static JSONObject result;
+    static synchronized String beginMatch() {
+        result=null;
+        activeMatch=UUID.randomUUID().toString();
+        return activeMatch;
+    }
+    static synchronized String runLabel(Context ctx) {
+        if(result==null || submitted(ctx,activeMatch)) return "";
+        return String.format(java.util.Locale.US,"%.2f s / %d turns",
+            result.optLong("ticks")/60.0,result.optInt("turns"));
+    }
+    static synchronized boolean submitRun(Context ctx) {
+        if(result==null || submitted(ctx,activeMatch)) return false;
+        if(!ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE).edit()
+                .putBoolean("submitted/"+activeMatch,true).commit()) return false;
+        return submit(ctx,new JSONArray().put(result).toString());
+    }
+
     static synchronized boolean submit(Context ctx, String committed) {
         try {
             JSONArray rows = new JSONArray(committed);
             for (int i=0; i<rows.length(); i++) {
                 JSONObject row = rows.getJSONObject(i);
                 String id = row.getString("matchId");
+                if(FUSED.equals(row.optString("missionId"))) {
+                    if(!FUSED_PILOT || acknowledged(ctx,id) || !row.optBoolean("clockComplete")) continue;
+                    if(!submitted(ctx,id)) {
+                        if(id.equals(activeMatch) && row.optLong("ticks")>0 && row.optInt("turns")>0)
+                            result=row;
+                        continue;
+                    }
+                }
                 if (!acknowledged(ctx,id) && !ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE).contains("rejected/"+id))
                     pending.put(id,row);
             }
@@ -120,12 +232,17 @@ final class RaidRanking {
 
     private static void refresh(Context ctx,String user) {
         try {
-            JSONObject board=request(ctx,user,null);
+            JSONObject board=FUSED_PILOT ? pilotStandings(ctx,user) : request(ctx,user,null);
             synchronized(RaidRanking.class) { boards.put(user,board); }
         } catch(Exception e) { Log.w("RaidRanking","Standings unavailable",e); }
     }
 
     static String board(Context ctx,String user) {
+        synchronized(RaidRanking.class) {
+            boardUser=user;
+            claimStatus="unavailable";
+            claimDay="";
+        }
         if (Looper.myLooper() == Looper.getMainLooper()) io.execute(() -> refresh(ctx,user));
         else refresh(ctx,user);
         synchronized(RaidRanking.class) {

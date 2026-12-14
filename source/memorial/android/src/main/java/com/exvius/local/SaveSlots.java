@@ -23,7 +23,13 @@ public final class SaveSlots {
 
     private SaveSlots() {}
 
-    public static String raidMatchId() { return UUID.randomUUID().toString(); }
+    public static String raidMatchId() { return RaidRanking.beginMatch(); }
+    public static String raidRunLabel() { return RaidRanking.runLabel(context); }
+    public static boolean raidSubmitRun() { return RaidRanking.submitRun(context); }
+    public static boolean raidSubmitted(String id) { return RaidRanking.submitted(context,id); }
+    public static String raidGift(String user) { return RaidRanking.pendingGift(context,user); }
+    public static String raidClaimState() { return RaidRanking.claimState(); }
+    public static boolean raidClaimReward() { return RaidRanking.claim(context); }
     public static String raidDeviceMetadata() throws Exception { return Diagnostics.metadata(context); }
     public static String raidBoard(String user) { return RaidRanking.board(context, user); }
     public static boolean raidUpload(String matches) { return RaidRanking.submit(context, matches); }

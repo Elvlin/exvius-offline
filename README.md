@@ -2,7 +2,7 @@
 
 **Play Final Fantasy Brave Exvius offline on Android.**
 
-**[Download the APK (41.9 MB)](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.7/exvius-offline-v0.2.7.apk)**
+**[Download the APK (42.0 MB)](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-offline-v0.2.10.apk)**
 
 This is a fan project built from the original Global game. Download the game data once, then play it offline.
 
@@ -10,9 +10,9 @@ Replay stages to farm Lapis, pick the summon banner you want, and revisit events
 
 This project is still being worked on. It is unofficial and is not affiliated with Square Enix or gumi.
 
-[What changed in v0.2.7](release/notes-v0.2.7.md)
+[What changed in v0.2.10](release/notes-v0.2.10.md)
 
-**v0.2.7, Android build 9141** is available with data revision r50.
+**v0.2.10, Android build 9144** is available with data revision r53.
 Install over the existing app to keep your save.
 
 ## Screenshots
@@ -55,7 +55,7 @@ Daily login rewards use your local save and date.
 
 ## Install
 
-1. [Download the APK](https://github.com/Elvlin/exvius-offline/releases/download/v0.1.93/exvius-offline-v0.1.93.apk) from the [release page](https://github.com/Elvlin/exvius-offline/releases/tag/v0.1.93).
+1. [Download the APK](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-offline-v0.2.10.apk) from the [release page](https://github.com/Elvlin/exvius-offline/releases/tag/v0.2.10).
 2. Install it on an **Android 7.0 or newer phone with 64-bit ARM support**.
 3. Open it with an internet connection. A fresh install downloads about **21.4 GB** of data. Allow about **25 GB of free space** for setup.
 4. Once setup is done, you can play offline.

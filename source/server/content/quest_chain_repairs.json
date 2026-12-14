@@ -865,7 +865,8 @@
                     "payload_hex": ""
                   }
                 ],
-                "npc": null
+                "npc": null,
+                "pickup_image": 10000
               }
             ]
           }
@@ -1440,7 +1441,8 @@
     "navigation": "Town goals use adjacent native 58px-grid tiles with original collision byte 0: Arsha (13,18) above foot (13,19); worker (2,10) below foot (2,9); manager (9,19) below foot (9,18). Ring mission navigation stays empty because its world-area destination was not recovered.",
     "switches": "New IDs are absent in GL and JP. New bit positions follow JP maxima 1220/525, preserving all previous mappings.",
     "append_format": "Original loadAppendData at 0x1fabcec skips plane writing below version 1015. Version 1014 uses short event IDs and no encounter plane.",
-    "dialogue": "All added speech is authored from preserved objectives, not recovered original dialogue."
+    "dialogue": "All added speech is authored from preserved objectives, not recovered original dialogue.",
+    "pickup_image": "data/client/files/common_lang/sd/event/sub12/Ver29_112010611.cpk, room 55 event 200002, Water of Life. Native ground pickup image and animation in version 1014 layout."
   },
   "native_overlay": {
     "files": [
@@ -1482,7 +1484,7 @@
       },
       {
         "path": "common_lang/sd/event/sub32/Ver1_132010916.cpk",
-        "sha256": "145f88a844648254b0d52d101ec2919470b46dba7cdcedfe5fd93bfb0a98b18b"
+        "sha256": "b182cf89c8e00d78f2dc0e9d92470b528b34fa6495a02a6fcd574fe0c53da79f"
       },
       {
         "path": "common_lang/sd/event2/sub02/Ver1_550220413.cpk",

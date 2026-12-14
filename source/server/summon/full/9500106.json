@@ -6204,6 +6204,14 @@
   },
   "draws": 11,
   "exe_count": 1,
+  "bonus_rewards": [
+   {
+    "kind": 20,
+    "id": 1209001814,
+    "count": 1
+   }
+  ],
+  "provenance": "source/server/summon/full/9500107.json bonus_rewards",
   "img_btn": "gacha_btns_gold_11"
  }
 }
