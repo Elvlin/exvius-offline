@@ -80,6 +80,39 @@ final class RaidRanking {
     private static String boardUser="";
     private static String claimDay="", claimStatus="unavailable";
     private static boolean claiming;
+    private static String refreshResult="";
+    private static long boardGeneration;
+
+    static synchronized boolean requestRefresh(Context ctx) {
+        if (!FUSED_PILOT || boardUser.isEmpty() || claiming || "pending".equals(refreshResult)) return false;
+        final String user=boardUser;
+        final long generation=boardGeneration;
+        refreshResult="pending";
+        io.execute(() -> {
+            try {
+                JSONObject board=pilotStandings(ctx,user);
+                synchronized (RaidRanking.class) {
+                    if (generation!=boardGeneration || !user.equals(boardUser)) return;
+                    refreshResult=board.put("localUser",user).toString();
+                    boards.put(user,board);
+                    Log.i("RaidRanking","Manual refresh daily="+board.getJSONArray("rows").length()
+                            +" best="+board.getJSONArray("season").length());
+                }
+            } catch(Exception e) {
+                synchronized (RaidRanking.class) {
+                    if (generation==boardGeneration) refreshResult="failed";
+                }
+                Log.w("RaidRanking","Manual refresh failed",e);
+            }
+        });
+        return true;
+    }
+
+    static synchronized String takeRefresh() {
+        String result=refreshResult;
+        if (!"pending".equals(result)) refreshResult="";
+        return result;
+    }
 
     static synchronized String claimState() { return claiming ? "pending" : claimStatus; }
 
@@ -125,7 +158,7 @@ final class RaidRanking {
         return board.put("rows",daily).put("season",season);
     }
     static synchronized boolean claim(Context ctx) {
-        if(!FUSED_PILOT || claiming || !"available".equals(claimStatus) || boardUser.isEmpty()) return false;
+        if(!FUSED_PILOT || claiming || "pending".equals(refreshResult) || !"available".equals(claimStatus) || boardUser.isEmpty()) return false;
         final String user=boardUser,day=claimDay;
         claiming=true;
         io.execute(() -> {
@@ -208,6 +241,14 @@ final class RaidRanking {
                 String id=match.getString("matchId");
                 JSONObject reply=request(ctx,user,match);
                 if (!id.equals(reply.getString("matchId"))) throw new java.io.IOException("Match acknowledgement mismatch");
+                if (match.has("battleReplayGzipBase64")) {
+                    byte[] received=android.util.Base64.decode(reply.getString("replayDigest"),android.util.Base64.NO_WRAP);
+                    byte[] expected=java.security.MessageDigest.getInstance("SHA-256").digest(
+                        match.getString("battleReplayGzipBase64").getBytes(StandardCharsets.US_ASCII));
+                    if (!"verified".equals(reply.optString("status")) ||
+                        !java.security.MessageDigest.isEqual(expected,received))
+                        throw new java.io.IOException("Battle record acknowledgement mismatch");
+                }
                 if (!ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE).edit().putBoolean("ack/"+id,true).commit())
                     throw new java.io.IOException("Match acknowledgement save failed");
                 synchronized (RaidRanking.class) { pending.remove(id); }
@@ -240,6 +281,8 @@ final class RaidRanking {
     static String board(Context ctx,String user) {
         synchronized(RaidRanking.class) {
             boardUser=user;
+            ++boardGeneration;
+            refreshResult="";
             claimStatus="unavailable";
             claimDay="";
         }
