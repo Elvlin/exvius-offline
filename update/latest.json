@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 56,
+  "revision": 57,
   "version": "2026.12.14.54",
   "minAppVersionCode": 9145,
   "packs": [
@@ -339,9 +339,16 @@
       "size": 790629276,
       "unpackedSize": 1259249156,
       "sha256": "8d41bd63a8faf2eba3f820d56fed927db2ca8fb08711ba31a1ab88552fea1af3"
+    },
+    {
+      "id": "content-r57",
+      "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.13/exvius-content-r57.zip",
+      "size": 14840413,
+      "unpackedSize": 89659218,
+      "sha256": "b9eee317d601d3ab475fee6df312f5848070aca5c65e5008358d204c90ece50f"
     }
   ],
-  "downloadBytes": 25821773289,
+  "downloadBytes": 25836613702,
   "installedBytes": 17414030276,
   "files": 15969,
   "app": {

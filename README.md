@@ -26,7 +26,7 @@ This project is still being worked on. It is unofficial and is not affiliated wi
 
 
 
-**v0.2.13, Android build 9147** is available with data revision r56.
+**v0.2.13, Android build 9147** is available with data revision r57.
 
 Install over the existing app to keep your save.
 
