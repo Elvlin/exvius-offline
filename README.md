@@ -6,7 +6,7 @@
 
 
 
-**[Download the APK (42.0 MB)](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.11/exvius-offline-v0.2.11.apk)**
+**[Download the APK (42.0 MB)](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.13/exvius-offline-v0.2.13.apk)**
 
 
 
@@ -22,11 +22,11 @@ This project is still being worked on. It is unofficial and is not affiliated wi
 
 
 
-[What changed in v0.2.11](release/notes-v0.2.11.md)
+[What changed in v0.2.13](release/notes-v0.2.13.md)
 
 
 
-**v0.2.11, Android build 9145** is available with data revision r54.
+**v0.2.13, Android build 9147** is available with data revision r56.
 
 Install over the existing app to keep your save.
 
@@ -112,11 +112,11 @@ Daily login rewards use your local save and date.
 
 
 
-1. [Download the APK](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.11/exvius-offline-v0.2.11.apk) from the [release page](https://github.com/Elvlin/exvius-offline/releases/tag/v0.2.11).
+1. [Download the APK](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.13/exvius-offline-v0.2.13.apk) from the [release page](https://github.com/Elvlin/exvius-offline/releases/tag/v0.2.13).
 
 2. Install it on an **Android 7.0 or newer phone with 64-bit ARM support**.
 
-3. Open it with an internet connection. A fresh install downloads about **24.9 GB** of data. Allow about **25 GB of free space** for setup.
+3. Open it with an internet connection. A fresh install downloads about **25.8 GB** of data. Allow about **26 GB of free space** for setup.
 
 4. Once setup is done, you can play offline.
 
