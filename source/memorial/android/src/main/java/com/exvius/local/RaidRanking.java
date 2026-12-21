@@ -93,7 +93,11 @@ final class RaidRanking {
                 JSONObject board=pilotStandings(ctx,user);
                 synchronized (RaidRanking.class) {
                     if (generation!=boardGeneration || !user.equals(boardUser)) return;
-                    refreshResult=board.put("localUser",user).toString();
+                    SharedPreferences prefs=ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE);
+                    String notice="rejectionNotice/"+user;
+                    boolean rejected=prefs.getBoolean(notice,false);
+                    refreshResult=board.put("localUser",user).put("runRejected",rejected).toString();
+                    if(rejected) prefs.edit().remove(notice).apply();
                     boards.put(user,board);
                     Log.i("RaidRanking","Manual refresh daily="+board.getJSONArray("rows").length()
                             +" best="+board.getJSONArray("season").length());
@@ -229,6 +233,11 @@ final class RaidRanking {
         return ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE).getBoolean("ack/" + id,false);
     }
 
+    static boolean finished(Context ctx,String id) {
+        return acknowledged(ctx,id) || ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE)
+                .contains("rejected/"+id);
+    }
+
     private static void drain(Context ctx) {
         while (true) {
             JSONObject match;
@@ -258,7 +267,11 @@ final class RaidRanking {
                     int status=((HttpFailure)e).status;
                     if (status==400 || status==410 || status==422) {
                         String id=match.optString("matchId");
-                        ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE).edit().putInt("rejected/"+id,status).apply();
+                        SharedPreferences.Editor edit=ctx.getSharedPreferences("raid-ranking",Context.MODE_PRIVATE)
+                                .edit().putInt("rejected/"+id,status);
+                        if(FUSED.equals(match.optString("missionId")))
+                            edit.putBoolean("rejectionNotice/"+match.optString("userId"),true);
+                        edit.apply();
                         synchronized (RaidRanking.class) { pending.remove(id); }
                         Log.w("RaidRanking","Match retained locally after HTTP " + status);
                         continue;

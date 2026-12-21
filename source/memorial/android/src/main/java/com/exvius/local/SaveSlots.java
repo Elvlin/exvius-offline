@@ -52,6 +52,7 @@ public final class SaveSlots {
     public static String raidBoard(String user) { return RaidRanking.board(context, user); }
     public static boolean raidUpload(String matches) { return RaidRanking.submit(context, matches); }
     public static boolean raidAcknowledged(String match) { return RaidRanking.acknowledged(context, match); }
+    public static boolean raidFinished(String match) { return RaidRanking.finished(context, match); }
 
     public static boolean isRestartProcess() {
         try (FileInputStream in = new FileInputStream("/proc/self/cmdline")) {

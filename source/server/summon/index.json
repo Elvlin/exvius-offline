@@ -19892,7 +19892,10 @@
       ],
       "_list_unit_name": "Taivas",
       "step_up_tracks": [
-        {"id": "9100376", "label": "Step-Up"}
+        {
+          "id": "9100376",
+          "label": "Step-Up"
+        }
       ]
     },
     {
@@ -23009,8 +23012,7 @@
         "401016407",
         "401016507"
       ],
-      "_list_unit_name": "Phantom Thief Xon",
-      "unified_under": "9500260"
+      "_list_unit_name": "Phantom Thief Xon"
     },
     {
       "id": "9200006",
@@ -25919,13 +25921,7 @@
         "201000807",
         "203004507"
       ],
-      "_list_unit_name": "Princess of Cornelia Sarah",
-      "step_up_tracks": [
-        {
-          "id": "9400200",
-          "label": "Step-Up"
-        }
-      ]
+      "_list_unit_name": "Princess of Cornelia Sarah"
     },
     {
       "id": "9300031",
@@ -37891,12 +37887,8 @@
       "_list_unit_name": "Phantom Thief Xon",
       "step_up_tracks": [
         {
-          "id": "9200005",
-          "label": "Step-Up 1"
-        },
-        {
           "id": "9500263",
-          "label": "Step-Up 2"
+          "label": "Step-Up 1"
         },
         {
           "id": "9500264",
@@ -47168,8 +47160,7 @@
           "draws": 11,
           "img_btn": "gacha_btn_r_multi"
         }
-      ],
-      "unified_under": "9300030"
+      ]
     },
     {
       "id": "9400188",
@@ -50325,7 +50316,9 @@
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
       },
-      "preview_units": ["810004607"],
+      "preview_units": [
+        "810004607"
+      ],
       "historical_preparation_key": "licensed:sp312",
       "cost": {
         "kind": "lapis",
@@ -58687,7 +58680,9 @@
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
       },
-      "preview_units": ["810004707"],
+      "preview_units": [
+        "810004707"
+      ],
       "historical_preparation_key": "licensed:sp311",
       "cost": {
         "kind": "lapis",
@@ -58868,7 +58863,9 @@
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
       },
-      "preview_units": ["810004807"],
+      "preview_units": [
+        "810004807"
+      ],
       "historical_preparation_key": "licensed:sp313",
       "cost": {
         "kind": "lapis",
@@ -58943,7 +58940,9 @@
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
       },
-      "preview_units": ["810004907"],
+      "preview_units": [
+        "810004907"
+      ],
       "historical_preparation_key": "licensed:sp316",
       "cost": {
         "kind": "lapis",
@@ -59018,7 +59017,9 @@
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
       },
-      "preview_units": ["810005007"],
+      "preview_units": [
+        "810005007"
+      ],
       "historical_preparation_key": "licensed:sp317",
       "cost": {
         "kind": "lapis",
@@ -62230,9 +62231,183 @@
       "_list_only": true,
       "_list_unit_name": "Rebel Soldier Guy"
     },
-    {"id":"9400773","detail_id":"94007731","type":"normal","name":"Rhus -Esper of Destruction- Featured Summon","name_override":true,"exe_type":"primary","draws":1,"release":"2023-10-22","tab":"limited","season":"season4","schedule":{"disp_order":400773,"banner_type":0,"window":{"from":"2023-10-22 00:00:00","to":"2099-12-31 23:59:59"}},"art":{"banner":"bnr_20231020_rotation_FFBE_pickup1.png","detail_banner":"bnr_20231020_rotation_FFBE_pickup1.png","anime_file":"gacha_animation","anime_name":"gacha_moogle_rare/anime","img_btn":"gacha_btn_n"},"cost":{"kind":"lapis","amount":500},"img_btn_primary":"gacha_btns_gold_1","ticket_group_id":10020,"secondary_offer":{"cost":{"kind":"lapis","amount":5000},"draws":11,"exe_count":1,"detail_id":"94007739","img_btn":"gacha_btns_gold_11","bonus_rewards":[{"kind":20,"id":106232980,"count":1,"display_name":"FFBE Special Exchange Ticket 2023/10/22"}]},"preview_units":["100043707"],"_list_unit_name":"Rhus -Esper of Destruction-","source":"https://altema.jp/ffbe/hametugacha3hikubeki","provenance":"approved_offline_adaptation (2026-12-04), original separate JP pickups and exchange terms; existing Exvius JP residual roster only for unpublished pool entries.","_list_only":true,"_list_permanent":false},
-    {"id":"9400774","detail_id":"94007741","type":"normal","name":"Alaya Rundall Featured Summon","name_override":true,"exe_type":"primary","draws":1,"release":"2023-11-10","tab":"limited","season":"collaborations","schedule":{"disp_order":400774,"banner_type":0,"window":{"from":"2023-11-10 17:00:00","to":"2099-12-31 23:59:59"}},"art":{"banner":"bnr_20231110_rotation_WOTV_pickup2.png","detail_banner":"bnr_20231110_rotation_WOTV_pickup2.png","anime_file":"gacha_animation","anime_name":"gacha_moogle_rare/anime","img_btn":"gacha_btn_n"},"cost":{"kind":"lapis","amount":500},"img_btn_primary":"gacha_btns_gold_1","ticket_group_id":10020,"secondary_offer":{"cost":{"kind":"lapis","amount":5000},"draws":11,"exe_count":1,"detail_id":"94007749","img_btn":"gacha_btns_gold_11","bonus_rewards":[{"kind":20,"id":106233170,"count":1,"display_name":"FFBE Phantom War Collaboration Special Exchange Ticket 2023/11"}]},"preview_units":["339001007"],"_list_unit_name":"Alaya Rundall","source":"https://altema.jp/ffbe/geneigacha","provenance":"approved_offline_adaptation (2026-12-04), original separate JP pickups and exchange terms; existing Exvius JP residual roster only for unpublished pool entries.","_list_only":true,"_list_permanent":false},
-    {"id":"9400775","detail_id":"94007751","type":"normal","name":"Burning Blitz Soul Wakka Featured Summon","name_override":true,"exe_type":"primary","draws":1,"release":"2023-12-20","tab":"limited","season":"season4","schedule":{"disp_order":400775,"banner_type":0,"window":{"from":"2023-12-20 17:00:00","to":"2099-12-31 23:59:59"}},"art":{"banner":"bnr_20231220_rotation_FF10_pickup2.png","detail_banner":"bnr_20231220_rotation_FF10_pickup2.png","anime_file":"gacha_animation","anime_name":"gacha_moogle_rare/anime","img_btn":"gacha_btn_n"},"cost":{"kind":"lapis","amount":500},"img_btn_primary":"gacha_btns_gold_1","ticket_group_id":10020,"secondary_offer":{"cost":{"kind":"lapis","amount":5000},"draws":11,"exe_count":1,"detail_id":"94007759","img_btn":"gacha_btns_gold_11","bonus_rewards":[{"kind":20,"id":106233460,"count":1,"display_name":"FFX Special Exchange Ticket 2023/12/20"}]},"preview_units":["210003107"],"_list_unit_name":"Burning Blitz Soul Wakka","source":"https://altema.jp/ffbe/ff10hikubekika3","provenance":"approved_offline_adaptation (2026-12-04), original separate JP pickups and exchange terms; existing Exvius JP residual roster only for unpublished pool entries.","_list_only":true,"_list_permanent":false},
+    {
+      "id": "9400773",
+      "detail_id": "94007731",
+      "type": "normal",
+      "name": "Rhus -Esper of Destruction- Featured Summon",
+      "name_override": true,
+      "exe_type": "primary",
+      "draws": 1,
+      "release": "2023-10-22",
+      "tab": "limited",
+      "season": "season4",
+      "schedule": {
+        "disp_order": 400773,
+        "banner_type": 0,
+        "window": {
+          "from": "2023-10-22 00:00:00",
+          "to": "2099-12-31 23:59:59"
+        }
+      },
+      "art": {
+        "banner": "bnr_20231020_rotation_FFBE_pickup1.png",
+        "detail_banner": "bnr_20231020_rotation_FFBE_pickup1.png",
+        "anime_file": "gacha_animation",
+        "anime_name": "gacha_moogle_rare/anime",
+        "img_btn": "gacha_btn_n"
+      },
+      "cost": {
+        "kind": "lapis",
+        "amount": 500
+      },
+      "img_btn_primary": "gacha_btns_gold_1",
+      "ticket_group_id": 10020,
+      "secondary_offer": {
+        "cost": {
+          "kind": "lapis",
+          "amount": 5000
+        },
+        "draws": 11,
+        "exe_count": 1,
+        "detail_id": "94007739",
+        "img_btn": "gacha_btns_gold_11",
+        "bonus_rewards": [
+          {
+            "kind": 20,
+            "id": 106232980,
+            "count": 1,
+            "display_name": "FFBE Special Exchange Ticket 2023/10/22"
+          }
+        ]
+      },
+      "preview_units": [
+        "100043707"
+      ],
+      "_list_unit_name": "Rhus -Esper of Destruction-",
+      "source": "https://altema.jp/ffbe/hametugacha3hikubeki",
+      "provenance": "approved_offline_adaptation (2026-12-04), original separate JP pickups and exchange terms; existing Exvius JP residual roster only for unpublished pool entries.",
+      "_list_only": true,
+      "_list_permanent": false
+    },
+    {
+      "id": "9400774",
+      "detail_id": "94007741",
+      "type": "normal",
+      "name": "Alaya Rundall Featured Summon",
+      "name_override": true,
+      "exe_type": "primary",
+      "draws": 1,
+      "release": "2023-11-10",
+      "tab": "limited",
+      "season": "collaborations",
+      "schedule": {
+        "disp_order": 400774,
+        "banner_type": 0,
+        "window": {
+          "from": "2023-11-10 17:00:00",
+          "to": "2099-12-31 23:59:59"
+        }
+      },
+      "art": {
+        "banner": "bnr_20231110_rotation_WOTV_pickup2.png",
+        "detail_banner": "bnr_20231110_rotation_WOTV_pickup2.png",
+        "anime_file": "gacha_animation",
+        "anime_name": "gacha_moogle_rare/anime",
+        "img_btn": "gacha_btn_n"
+      },
+      "cost": {
+        "kind": "lapis",
+        "amount": 500
+      },
+      "img_btn_primary": "gacha_btns_gold_1",
+      "ticket_group_id": 10020,
+      "secondary_offer": {
+        "cost": {
+          "kind": "lapis",
+          "amount": 5000
+        },
+        "draws": 11,
+        "exe_count": 1,
+        "detail_id": "94007749",
+        "img_btn": "gacha_btns_gold_11",
+        "bonus_rewards": [
+          {
+            "kind": 20,
+            "id": 106233170,
+            "count": 1,
+            "display_name": "FFBE Phantom War Collaboration Special Exchange Ticket 2023/11"
+          }
+        ]
+      },
+      "preview_units": [
+        "339001007"
+      ],
+      "_list_unit_name": "Alaya Rundall",
+      "source": "https://altema.jp/ffbe/geneigacha",
+      "provenance": "approved_offline_adaptation (2026-12-04), original separate JP pickups and exchange terms; existing Exvius JP residual roster only for unpublished pool entries.",
+      "_list_only": true,
+      "_list_permanent": false
+    },
+    {
+      "id": "9400775",
+      "detail_id": "94007751",
+      "type": "normal",
+      "name": "Burning Blitz Soul Wakka Featured Summon",
+      "name_override": true,
+      "exe_type": "primary",
+      "draws": 1,
+      "release": "2023-12-20",
+      "tab": "limited",
+      "season": "season4",
+      "schedule": {
+        "disp_order": 400775,
+        "banner_type": 0,
+        "window": {
+          "from": "2023-12-20 17:00:00",
+          "to": "2099-12-31 23:59:59"
+        }
+      },
+      "art": {
+        "banner": "bnr_20231220_rotation_FF10_pickup2.png",
+        "detail_banner": "bnr_20231220_rotation_FF10_pickup2.png",
+        "anime_file": "gacha_animation",
+        "anime_name": "gacha_moogle_rare/anime",
+        "img_btn": "gacha_btn_n"
+      },
+      "cost": {
+        "kind": "lapis",
+        "amount": 500
+      },
+      "img_btn_primary": "gacha_btns_gold_1",
+      "ticket_group_id": 10020,
+      "secondary_offer": {
+        "cost": {
+          "kind": "lapis",
+          "amount": 5000
+        },
+        "draws": 11,
+        "exe_count": 1,
+        "detail_id": "94007759",
+        "img_btn": "gacha_btns_gold_11",
+        "bonus_rewards": [
+          {
+            "kind": 20,
+            "id": 106233460,
+            "count": 1,
+            "display_name": "FFX Special Exchange Ticket 2023/12/20"
+          }
+        ]
+      },
+      "preview_units": [
+        "210003107"
+      ],
+      "_list_unit_name": "Burning Blitz Soul Wakka",
+      "source": "https://altema.jp/ffbe/ff10hikubekika3",
+      "provenance": "approved_offline_adaptation (2026-12-04), original separate JP pickups and exchange terms; existing Exvius JP residual roster only for unpublished pool entries.",
+      "_list_only": true,
+      "_list_permanent": false
+    },
     {
       "id": "9400776",
       "detail_id": "94007761",
@@ -62362,8 +62537,92 @@
         "original_source_notice": "https://jp.finalfantasy.com/news/5128/"
       }
     },
-    {"id":"9400900","detail_id":"94009001","type":"box","name":"Plot Waiting in the Snowfield Box Summon","name_override":true,"exe_type":"primary","draws":1,"release":"2024-03-11","season":"season4","region":"jp","tab":"pay","raid_event_id":"4510","raid_currency_id":106324000,"schedule":{"disp_order":940900,"banner_type":0,"window":{"from":"2024-03-11 00:00:00","to":"2099-12-31 23:59:59"}},"art":{"banner":"gacha_20250131_FF2_event_box_reprint_top.png","detail_banner":"gacha_20250131_FF2_event_box_reprint_01.png","anime_file":"gacha_animation","anime_name":"gacha_moogle_rare/anime","img_btn":"gacha_btn_n"},"cost":{"kind":"item","item_id":106324000,"amount":400,"is_coin":true},"box_base_id":981451,"img_btn_primary":"gacha_btns_gold_1","_list_permanent":false,"_list_only":true,"preview_units":[],"boxes":[[],[],[],[]],"_list_unit_name":""},
-    {"id":"9400768","detail_id":"94007681","type":"normal","name":"Plot Waiting in the Snowfield Guaranteed NV Ticket Summon","name_override":true,"exe_type":"primary","draws":1,"release":"2025-10-01","season":"season5","region":"jp","tab":"free","schedule":{"disp_order":400768,"banner_type":0,"window":{"from":"2025-10-01 00:00:00","to":"2099-12-31 23:59:59"}},"art":{"banner":"gacha_20250131_reprintevent_NVticket_top.png","detail_banner":"gacha_20250131_reprintevent_NVticket_top.png","anime_file":"gacha_animation","anime_name":"gacha_moogle_rare/anime","img_btn":"gacha_btn_r_ticket"},"cost":{"kind":"item","amount":1,"item_id":106234180,"is_coin":false},"img_btn_primary":"gacha_btn_r_ticket","_list_permanent":false,"_list_only":true,"preview_units":[]},
+    {
+      "id": "9400900",
+      "detail_id": "94009001",
+      "type": "box",
+      "name": "Plot Waiting in the Snowfield Box Summon",
+      "name_override": true,
+      "exe_type": "primary",
+      "draws": 1,
+      "release": "2024-03-11",
+      "season": "season4",
+      "region": "jp",
+      "tab": "pay",
+      "raid_event_id": "4510",
+      "raid_currency_id": 106324000,
+      "schedule": {
+        "disp_order": 940900,
+        "banner_type": 0,
+        "window": {
+          "from": "2024-03-11 00:00:00",
+          "to": "2099-12-31 23:59:59"
+        }
+      },
+      "art": {
+        "banner": "gacha_20250131_FF2_event_box_reprint_top.png",
+        "detail_banner": "gacha_20250131_FF2_event_box_reprint_01.png",
+        "anime_file": "gacha_animation",
+        "anime_name": "gacha_moogle_rare/anime",
+        "img_btn": "gacha_btn_n"
+      },
+      "cost": {
+        "kind": "item",
+        "item_id": 106324000,
+        "amount": 400,
+        "is_coin": true
+      },
+      "box_base_id": 981451,
+      "img_btn_primary": "gacha_btns_gold_1",
+      "_list_permanent": false,
+      "_list_only": true,
+      "preview_units": [],
+      "boxes": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "_list_unit_name": ""
+    },
+    {
+      "id": "9400768",
+      "detail_id": "94007681",
+      "type": "normal",
+      "name": "Plot Waiting in the Snowfield Guaranteed NV Ticket Summon",
+      "name_override": true,
+      "exe_type": "primary",
+      "draws": 1,
+      "release": "2025-10-01",
+      "season": "season5",
+      "region": "jp",
+      "tab": "free",
+      "schedule": {
+        "disp_order": 400768,
+        "banner_type": 0,
+        "window": {
+          "from": "2025-10-01 00:00:00",
+          "to": "2099-12-31 23:59:59"
+        }
+      },
+      "art": {
+        "banner": "gacha_20250131_reprintevent_NVticket_top.png",
+        "detail_banner": "gacha_20250131_reprintevent_NVticket_top.png",
+        "anime_file": "gacha_animation",
+        "anime_name": "gacha_moogle_rare/anime",
+        "img_btn": "gacha_btn_r_ticket"
+      },
+      "cost": {
+        "kind": "item",
+        "amount": 1,
+        "item_id": 106234180,
+        "is_coin": false
+      },
+      "img_btn_primary": "gacha_btn_r_ticket",
+      "_list_permanent": false,
+      "_list_only": true,
+      "preview_units": []
+    },
     {
       "tab": "limited",
       "release": "2022-02-10",
@@ -62994,7 +63253,7 @@
     {
       "id": "season4",
       "label": "Season 4",
-      "count": 188,
+      "count": 190,
       "tab": 2,
       "ids": [
         "9100279",
@@ -63079,6 +63338,7 @@
         "9300003",
         "9300048",
         "9400187",
+        "9400200",
         "9300006",
         "9300031",
         "9300016",
@@ -63163,6 +63423,7 @@
         "9200002",
         "9200003",
         "9200001",
+        "9200005",
         "9200006",
         "9200010",
         "9400213",
@@ -63508,8 +63769,14 @@
     }
   ],
   "currency_timeline": {
-    "20:1209001528": {"group": "season4", "release": "2022-01-06"},
-    "20:1209001529": {"group": "season4", "release": "2022-01-06"},
+    "20:1209001528": {
+      "group": "season4",
+      "release": "2022-01-06"
+    },
+    "20:1209001529": {
+      "group": "season4",
+      "release": "2022-01-06"
+    },
     "20:882000030": {
       "group": "collaborations",
       "release": "2024-11-20"
@@ -64469,10 +64736,22 @@
       "group": "season5",
       "release": "2025-10-01"
     },
-    "20:106232980": {"group":"season4","release":"2023-10-22"},
-    "20:106233170": {"group":"collaborations","release":"2023-11-10"},
-    "20:106233460": {"group":"season4","release":"2023-12-20"},
-    "20:106324000": {"group":"season4","release":"2024-03-11"}
+    "20:106232980": {
+      "group": "season4",
+      "release": "2023-10-22"
+    },
+    "20:106233170": {
+      "group": "collaborations",
+      "release": "2023-11-10"
+    },
+    "20:106233460": {
+      "group": "season4",
+      "release": "2023-12-20"
+    },
+    "20:106324000": {
+      "group": "season4",
+      "release": "2024-03-11"
+    }
   },
   "deferred_missing_art": {
     "9400238": {
